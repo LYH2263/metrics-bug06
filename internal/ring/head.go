@@ -60,8 +60,11 @@ func (h *Head) DirtyLen() int {
 func (h *Head) IsVisible(key string) bool {
 	h.mu.RLock()
 	defer h.mu.RUnlock()
+	if h.active.HasKey(key) {
+		return true
+	}
 	_, inBuf := h.buffer[key]
-	return inBuf
+	return !inBuf
 }
 
 // Flush moves buffered samples into active segment.
